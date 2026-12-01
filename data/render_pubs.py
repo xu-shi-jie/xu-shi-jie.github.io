@@ -128,11 +128,18 @@ def render_li(p, journals, idx):
             f'</span>'
         )
 
-    # citation count (with hover per-year chart)
+    # journal impact factor, then citation count (with hover per-year chart):
+    # "(IF: 18.1, TC: 2)"
     tc = p.get("is_referenced_by_count")
     by_year = p.get("citations_by_year") or {}
+    jf = (journals.get(journal_name) or {}).get("impact factor")
+    badges = []
+    if jf:
+        badges.append(f"IF: {html.escape(str(jf))}")
     if isinstance(tc, int) and tc > 0:
-        parts.append(f'<span class="pub-badges" style="margin-left:0.5rem">({tc_badge_html(tc, by_year)})</span>')
+        badges.append(tc_badge_html(tc, by_year))
+    if badges:
+        parts.append(f'<span class="pub-badges" style="margin-left:0.5rem">({", ".join(badges)})</span>')
 
     # copy-citation button (plain-text reference -> clipboard via the small
     # handler in index.html), kept on the same line as whatever precedes it so
