@@ -12,8 +12,8 @@
   <script src="/docs/hero-dna.js?v=16b665ec1f"></script>
 
   <title>Shijie Xu — Computational Biology &amp; Chemistry | Hokkaido University</title>
-  <meta name="description" content="Shijie Xu — postdoctoral researcher at Hokkaido University: bioinformatics, computational chemistry, protein structure prediction, and deep learning.">
-  <meta name="keywords" content="Shijie Xu, bioinformatics, protein structure prediction, metal binding sites, deep learning, molecular simulation, computational chemistry, pKa prediction, Hokkaido University">
+  <meta name="description" content="Shijie Xu — postdoctoral researcher at Hokkaido University: deep learning for protein metal-binding sites, pKa and intrinsic disorder, and molecular phylogenetics.">
+  <meta name="keywords" content="Shijie Xu, bioinformatics, protein language models, metal binding sites, deep learning, molecular phylogenetics, computational chemistry, pKa prediction, intrinsically disordered proteins, Hokkaido University">
   <meta name="author" content="Shijie Xu">
   <link rel="canonical" href="https://xu-shi-jie.github.io/">
   <link rel="alternate" type="application/atom+xml" title="Shijie Xu — Blog" href="https://xu-shi-jie.github.io/blogs/feed.xml">
@@ -39,6 +39,7 @@
   <style>
     :root {
       --text-color: #222;
+      --flash-color: rgba(255, 213, 79, 0.6);
       --bg-color: #fff;
       --link-color: #0645ad;
       --header-bg: #fafafa;
@@ -57,6 +58,7 @@
     
     [data-theme="dark"] {
       --text-color: #eee;
+      --flash-color: rgba(255, 213, 79, 0.3);
       --bg-color: #1a1a1a;
       --link-color: #6ea8fe;
       --header-bg: #252525;
@@ -78,8 +80,27 @@
     }
     /* Same width on every page, scrollbar or not, so the hero and the column never jump */
     html { scrollbar-gutter: stable; }
+    /* Stand-in for Roboto while it downloads: local Arial scaled to Roboto's
+       metrics, so the swap does not re-wrap paragraphs and move the page. */
+    @font-face {
+      font-family: "Roboto Fallback";
+      src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+      size-adjust: 100.3%;
+      ascent-override: 92.5%;
+      descent-override: 24.3%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: "Roboto Fallback";
+      font-weight: 700;
+      src: local("Arial Bold"), local("Liberation Sans Bold"), local("Helvetica Bold");
+      size-adjust: 100.3%;
+      ascent-override: 92.5%;
+      descent-override: 24.3%;
+      line-gap-override: 0%;
+    }
     body {
-      font-family: 'Roboto', 'Meiryo', 'メイリオ', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, segoe ui, Oxygen, Ubuntu, Cantarell, open sans, helvetica neue, sans-serif;
+      font-family: 'Roboto', 'Roboto Fallback', 'Meiryo', 'メイリオ', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, segoe ui, Oxygen, Ubuntu, Cantarell, open sans, helvetica neue, sans-serif;
       font-size: 18px;
       margin: 0 auto;
       line-height: 1.6;
@@ -100,6 +121,10 @@
       text-justify: inter-word;
       word-break: normal; /* avoid breaking words mid-word */
       overflow-wrap: normal; /* prefer breaking at whitespace */
+    }
+    /* Narrow columns: justification opens wide gaps between words */
+    @media (max-width: 600px) {
+      .content p { text-align: left; }
     }
 
     nav {
@@ -178,10 +203,27 @@
     header, section, footer { margin-bottom: 2rem; }
     header .title-row {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      justify-content: flex-start;
       align-items: center;
+      gap: 0 1.25rem;
       margin-bottom: 1rem;
     }
+    /* Name in traditional characters beside the h1, with its kana reading
+       above. Two plain text lines, not <ruby>: selecting a line then copies
+       the kanji alone or the kana alone. Surname and given name sit in two
+       columns of fixed width so each reading is centred over its part. */
+    .name-cjk {
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+      font-size: 1.8rem;
+      line-height: 1.25;
+      opacity: 0.8;
+    }
+    .name-cjk span { display: inline-block; text-align: center; }
+    .name-cjk span:first-child { width: 2.6rem; }
+    .name-cjk span:last-child { width: 3.6rem; }
+    /* word-spacing makes the gap as wide as the one in the kanji line below */
+    .name-kana { font-size: 0.45em; line-height: 1.2; word-spacing: 0.3rem; }
 
     header h1 {
       font-size: 3rem;
@@ -206,6 +248,15 @@
       width: 5.2em;
       opacity: 0.6;
       font-variant-numeric: tabular-nums;
+    }
+    /* Arriving from an "In the news" tag: the page stops a little above the
+       entry instead of pinning it to the top edge, and a highlight on the
+       entry fades out. The box-shadow pads the highlight without moving text. */
+    .news-list li { scroll-margin-top: 5rem; border-radius: 3px; }
+    .news-list li.flash { animation: news-flash 2.6s ease-out; }
+    @keyframes news-flash {
+      0%, 25% { background-color: var(--flash-color); box-shadow: 0 0 0 0.35rem var(--flash-color); }
+      100% { background-color: transparent; box-shadow: 0 0 0 0.35rem transparent; }
     }
     .news-alt { margin-left: 0.6rem; font-size: 0.85em; white-space: nowrap; }
     .news-alt a + a { margin-left: 0.6rem; }
@@ -525,11 +576,12 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Shijie Xu",
+    "alternateName": ["許 仕傑", "シュイ シージェ"],
     "givenName": "Shijie",
     "familyName": "Xu",
     "url": "https://xu-shi-jie.github.io/",
     "image": "https://xu-shi-jie.github.io/docs/background-pkalm.jpg",
-    "description": "Shijie Xu is a postdoctoral researcher at Hokkaido University, specializing in bioinformatics, computational chemistry, protein structure prediction, and deep learning for metal binding sites.",
+    "description": "Shijie Xu is a postdoctoral researcher at Hokkaido University working on deep learning for protein metal-binding sites, pKa and intrinsic disorder, and on molecular phylogenetics.",
     "jobTitle": "Postdoctoral Researcher",
     "identifier": {
       "@type": "PropertyValue",
@@ -551,7 +603,7 @@
       "name": "Hokkaido University",
       "url": "https://www.global.hokudai.ac.jp/"
     },
-    "knowsAbout": ["Bioinformatics", "Computational Chemistry", "Deep Learning", "Protein Structure Prediction", "Metal Binding Sites", "Protein Language Models", "pKa Prediction"],
+    "knowsAbout": ["Bioinformatics", "Computational Chemistry", "Deep Learning", "Metal Binding Sites", "Protein Language Models", "pKa Prediction", "Intrinsically Disordered Proteins", "Molecular Phylogenetics"],
     "sameAs": [
       "https://scholar.google.com/citations?user=VfBsGF8AAAAJ",
       "https://orcid.org/0000-0001-6974-353X",
@@ -579,13 +631,17 @@
   <header>
     <div class="title-row">
       <h1>Shijie XU</h1>
+      <div class="name-cjk" lang="ja">
+        <div class="name-kana"><span>シュイ</span> <span>シージェ</span></div>
+        <div class="name-kanji"><span>許</span> <span>仕傑</span></div>
+      </div>
     </div>
   </header>
 
     <main>
     <section id="bio">
         <h2 class="sr-only">About</h2>
-        <p>Since April 2025, Shijie Xu is a postdoctoral researcher in <a href="https://onoda-lab.jp/">Onoda Lab</a> at <a href="https://www.global.hokudai.ac.jp/">Hokkaido University</a>. His research focuses on bioinformatics, computational chemistry, and deep learning. Check his <a href="https://xu-shi-jie.github.io/docs/resume.pdf">CV</a>.</p>   
+        <p>Since April 2025, Shijie Xu has been a postdoctoral researcher in <a href="https://onoda-lab.jp/">Onoda Lab</a> at <a href="https://www.global.hokudai.ac.jp/">Hokkaido University</a>. His research focuses on bioinformatics, computational chemistry, and deep learning. Check his <a href="https://xu-shi-jie.github.io/docs/resume.pdf">CV</a>.</p>   
         <p>
           <strong><span id="email-label">E-mail:</span></strong>
           <span id="email" data-enc="c2hpamllLnh1QGVlcy5ob2t1ZGFpLmFjLmpw">shijie.xu [at] ees.hokudai.ac.jp</span>
@@ -608,14 +664,14 @@
   </section>
 
   <section id="pub">
-  <h2>Publications & preprints</h2>
+  <h2>Publications</h2>
     <ol id="pub-list" class="pub-list" aria-live="polite">
       <!--PUBS:START auto-generated by data/render_pubs.py; do not edit-->
-      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations”, </span><em><a href="https://doi.org/10.1038/s41467-026-74657-x">Nat. Commun.</a></em><span> 17: 8146, <strong>2026</strong></span><span style="margin-left:0.5rem"><a href="#news-0" class="news-tag"><svg class="ico news-ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 96c0-35.3 28.7-64 64-64l288 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L80 480c-44.2 0-80-35.8-80-80L0 128c0-17.7 14.3-32 32-32s32 14.3 32 32l0 272c0 8.8 7.2 16 16 16s16-7.2 16-16L96 96zm64 24l0 80c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24l0-80c0-13.3-10.7-24-24-24L184 96c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16z"/></svg>In the news</a></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(IF: 18.1, <span class="tc" tabindex="0">TC: 2<span class="tc-pop" role="img" aria-label="Citations per year — 2026: 2"><span class="tc-pop-h">Citations per year</span><span class="tc-plot"><span class="tc-bar" style="height:100%" title="2026: 2"><span class="tc-cnt">2</span><span class="tc-yr">’26</span></span></span></span></span>)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations.&quot; Nature Communications 17: 8146, 2026. https://doi.org/10.1038/s41467-026-74657-x"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
-      <li><span><u>Shijie Xu</u>, Ke Xu, Akira Onoda*, </span><span> “Accurate Prediction of Enzymatic Degradation of Plastics by Language Models”, </span><em><a href="https://doi.org/10.1093/chemle/upag022">Chem. Lett.</a></em><span> 55(2): upag022, <strong>2026</strong></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(IF: 1.1)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Ke Xu, Akira Onoda*. &quot;Accurate Prediction of Enzymatic Degradation of Plastics by Language Models.&quot; Chemistry Letters 55(2): upag022, 2026. https://doi.org/10.1093/chemle/upag022"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
-      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “Accurate and Rapid Prediction of Protein p<i>K</i><sub>a</sub>: Protein Language Models Reveal the Sequence-p<i>K</i><sub>a</sub> Relationship”, </span><em><a href="https://doi.org/10.1021/acs.jctc.4c01288">J. Chem. Theory Comput.</a></em><span> 21(7): 3752-3764, <strong>2025</strong></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(IF: 5.8, <span class="tc" tabindex="0">TC: 16<span class="tc-pop" role="img" aria-label="Citations per year — 2025: 3, 2026: 13"><span class="tc-pop-h">Citations per year</span><span class="tc-plot"><span class="tc-bar" style="height:23%" title="2025: 3"><span class="tc-cnt">3</span><span class="tc-yr">’25</span></span><span class="tc-bar" style="height:100%" title="2026: 13"><span class="tc-cnt">13</span><span class="tc-yr">’26</span></span></span></span></span>)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;Accurate and Rapid Prediction of Protein pKa: Protein Language Models Reveal the Sequence-pKa Relationship.&quot; Journal of Chemical Theory and Computation 21(7): 3752-3764, 2025. https://doi.org/10.1021/acs.jctc.4c01288"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
-      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “PsiPartition: Improved Site Partitioning for Genomic Data by Parameterized Sorting Indices and Bayesian Optimization”, </span><em><a href="https://doi.org/10.1007/s00239-024-10215-7">J. Mol. Evol.</a></em><span> 92: 874-890, <strong>2024</strong></span><span style="margin-left:0.5rem"><a href="#news-3" class="news-tag"><svg class="ico news-ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 96c0-35.3 28.7-64 64-64l288 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L80 480c-44.2 0-80-35.8-80-80L0 128c0-17.7 14.3-32 32-32s32 14.3 32 32l0 272c0 8.8 7.2 16 16 16s16-7.2 16-16L96 96zm64 24l0 80c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24l0-80c0-13.3-10.7-24-24-24L184 96c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16z"/></svg>In the news</a></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(IF: 2.0)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;PsiPartition: Improved Site Partitioning for Genomic Data by Parameterized Sorting Indices and Bayesian Optimization.&quot; Journal of Molecular Evolution 92: 874-890, 2024. https://doi.org/10.1007/s00239-024-10215-7"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
-      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “Accurate and Fast Prediction of Intrinsically Disordered Protein by Multiple Protein Language Models and Ensemble Learning”, </span><em><a href="https://doi.org/10.1021/acs.jcim.3c01202">J. Chem. Inf. Model.</a></em><span> 64(7): 2901-2911, <strong>2024</strong></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(IF: 6.4, <span class="tc" tabindex="0">TC: 29<span class="tc-pop" role="img" aria-label="Citations per year — 2023: 1, 2024: 5, 2025: 15, 2026: 8"><span class="tc-pop-h">Citations per year</span><span class="tc-plot"><span class="tc-bar" style="height:8%" title="2023: 1"><span class="tc-cnt">1</span><span class="tc-yr">’23</span></span><span class="tc-bar" style="height:33%" title="2024: 5"><span class="tc-cnt">5</span><span class="tc-yr">’24</span></span><span class="tc-bar" style="height:100%" title="2025: 15"><span class="tc-cnt">15</span><span class="tc-yr">’25</span></span><span class="tc-bar" style="height:53%" title="2026: 8"><span class="tc-cnt">8</span><span class="tc-yr">’26</span></span></span></span></span>)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;Accurate and Fast Prediction of Intrinsically Disordered Protein by Multiple Protein Language Models and Ensemble Learning.&quot; Journal of Chemical Information and Modeling 64(7): 2901-2911, 2024. https://doi.org/10.1021/acs.jcim.3c01202"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
+      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations”, </span><em><a href="https://doi.org/10.1038/s41467-026-74657-x">Nat. Commun.</a></em><span> 17: 8146, <strong>2026</strong></span><span style="margin-left:0.5rem"><a href="#news-0" class="news-tag"><svg class="ico news-ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 96c0-35.3 28.7-64 64-64l288 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L80 480c-44.2 0-80-35.8-80-80L0 128c0-17.7 14.3-32 32-32s32 14.3 32 32l0 272c0 8.8 7.2 16 16 16s16-7.2 16-16L96 96zm64 24l0 80c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24l0-80c0-13.3-10.7-24-24-24L184 96c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16z"/></svg>In the news</a></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(<span class="tc" tabindex="0">TC: 2<span class="tc-pop" role="img" aria-label="Citations per year — 2026: 2"><span class="tc-pop-h">Citations per year</span><span class="tc-plot"><span class="tc-bar" style="height:100%" title="2026: 2"><span class="tc-cnt">2</span><span class="tc-yr">’26</span></span></span></span></span>)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations.&quot; Nature Communications 17: 8146, 2026. https://doi.org/10.1038/s41467-026-74657-x (IF=18.1, TC=2)"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
+      <li><span><u>Shijie Xu</u>, Ke Xu, Akira Onoda*, </span><span> “Accurate Prediction of Enzymatic Degradation of Plastics by Language Models”, </span><em><a href="https://doi.org/10.1093/chemle/upag022">Chem. Lett.</a></em><span style="white-space:nowrap"><span> 55(2): upag022, <strong>2026</strong></span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Ke Xu, Akira Onoda*. &quot;Accurate Prediction of Enzymatic Degradation of Plastics by Language Models.&quot; Chemistry Letters 55(2): upag022, 2026. https://doi.org/10.1093/chemle/upag022 (IF=1.1)"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
+      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “Accurate and Rapid Prediction of Protein p<i>K</i><sub>a</sub>: Protein Language Models Reveal the Sequence-p<i>K</i><sub>a</sub> Relationship”, </span><em><a href="https://doi.org/10.1021/acs.jctc.4c01288">J. Chem. Theory Comput.</a></em><span> 21(7): 3752-3764, <strong>2025</strong></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(<span class="tc" tabindex="0">TC: 16<span class="tc-pop" role="img" aria-label="Citations per year — 2025: 3, 2026: 13"><span class="tc-pop-h">Citations per year</span><span class="tc-plot"><span class="tc-bar" style="height:23%" title="2025: 3"><span class="tc-cnt">3</span><span class="tc-yr">’25</span></span><span class="tc-bar" style="height:100%" title="2026: 13"><span class="tc-cnt">13</span><span class="tc-yr">’26</span></span></span></span></span>)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;Accurate and Rapid Prediction of Protein pKa: Protein Language Models Reveal the Sequence-pKa Relationship.&quot; Journal of Chemical Theory and Computation 21(7): 3752-3764, 2025. https://doi.org/10.1021/acs.jctc.4c01288 (IF=5.8, TC=16)"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
+      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “PsiPartition: Improved Site Partitioning for Genomic Data by Parameterized Sorting Indices and Bayesian Optimization”, </span><em><a href="https://doi.org/10.1007/s00239-024-10215-7">J. Mol. Evol.</a></em><span> 92: 874-890, <strong>2024</strong></span><span style="white-space:nowrap"><span style="margin-left:0.5rem"><a href="#news-3" class="news-tag"><svg class="ico news-ico" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 96c0-35.3 28.7-64 64-64l288 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L80 480c-44.2 0-80-35.8-80-80L0 128c0-17.7 14.3-32 32-32s32 14.3 32 32l0 272c0 8.8 7.2 16 16 16s16-7.2 16-16L96 96zm64 24l0 80c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24l0-80c0-13.3-10.7-24-24-24L184 96c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16z"/></svg>In the news</a></span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;PsiPartition: Improved Site Partitioning for Genomic Data by Parameterized Sorting Indices and Bayesian Optimization.&quot; Journal of Molecular Evolution 92: 874-890, 2024. https://doi.org/10.1007/s00239-024-10215-7 (IF=2.0)"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
+      <li><span><u>Shijie Xu</u>, Akira Onoda*, </span><span> “Accurate and Fast Prediction of Intrinsically Disordered Protein by Multiple Protein Language Models and Ensemble Learning”, </span><em><a href="https://doi.org/10.1021/acs.jcim.3c01202">J. Chem. Inf. Model.</a></em><span> 64(7): 2901-2911, <strong>2024</strong></span><span style="white-space:nowrap"><span class="pub-badges" style="margin-left:0.5rem">(<span class="tc" tabindex="0">TC: 29<span class="tc-pop" role="img" aria-label="Citations per year — 2023: 1, 2024: 5, 2025: 15, 2026: 8"><span class="tc-pop-h">Citations per year</span><span class="tc-plot"><span class="tc-bar" style="height:8%" title="2023: 1"><span class="tc-cnt">1</span><span class="tc-yr">’23</span></span><span class="tc-bar" style="height:33%" title="2024: 5"><span class="tc-cnt">5</span><span class="tc-yr">’24</span></span><span class="tc-bar" style="height:100%" title="2025: 15"><span class="tc-cnt">15</span><span class="tc-yr">’25</span></span><span class="tc-bar" style="height:53%" title="2026: 8"><span class="tc-cnt">8</span><span class="tc-yr">’26</span></span></span></span></span>)</span><button class="copy-btn" type="button" title="Copy citation" aria-label="Copy citation" data-cite="Shijie Xu, Akira Onoda*. &quot;Accurate and Fast Prediction of Intrinsically Disordered Protein by Multiple Protein Language Models and Ensemble Learning.&quot; Journal of Chemical Information and Modeling 64(7): 2901-2911, 2024. https://doi.org/10.1021/acs.jcim.3c01202 (IF=6.4, TC=29)"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg></button></span></li>
       <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations", "name": "Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations", "author": [{"@type": "Person", "name": "Shijie Xu"}, {"@type": "Person", "name": "Akira Onoda"}], "datePublished": "2026", "isPartOf": {"@type": "Periodical", "name": "Nature Communications", "volumeNumber": "17"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1038/s41467-026-74657-x"}, "sameAs": "https://doi.org/10.1038/s41467-026-74657-x", "url": "https://doi.org/10.1038/s41467-026-74657-x"}, {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Accurate Prediction of Enzymatic Degradation of Plastics by Language Models", "name": "Accurate Prediction of Enzymatic Degradation of Plastics by Language Models", "author": [{"@type": "Person", "name": "Shijie Xu"}, {"@type": "Person", "name": "Ke Xu"}, {"@type": "Person", "name": "Akira Onoda"}], "datePublished": "2026", "isPartOf": {"@type": "Periodical", "name": "Chemistry Letters", "volumeNumber": "55"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1093/chemle/upag022"}, "sameAs": "https://doi.org/10.1093/chemle/upag022", "url": "https://doi.org/10.1093/chemle/upag022"}, {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Accurate and Rapid Prediction of Protein pKa: Protein Language Models Reveal the Sequence-pKa Relationship", "name": "Accurate and Rapid Prediction of Protein pKa: Protein Language Models Reveal the Sequence-pKa Relationship", "author": [{"@type": "Person", "name": "Shijie Xu"}, {"@type": "Person", "name": "Akira Onoda"}], "datePublished": "2025", "isPartOf": {"@type": "Periodical", "name": "Journal of Chemical Theory and Computation", "volumeNumber": "21"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1021/acs.jctc.4c01288"}, "sameAs": "https://doi.org/10.1021/acs.jctc.4c01288", "url": "https://doi.org/10.1021/acs.jctc.4c01288"}, {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "PsiPartition: Improved Site Partitioning for Genomic Data by Parameterized Sorting Indices and Bayesian Optimization", "name": "PsiPartition: Improved Site Partitioning for Genomic Data by Parameterized Sorting Indices and Bayesian Optimization", "author": [{"@type": "Person", "name": "Shijie Xu"}, {"@type": "Person", "name": "Akira Onoda"}], "datePublished": "2024", "isPartOf": {"@type": "Periodical", "name": "Journal of Molecular Evolution", "volumeNumber": "92"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1007/s00239-024-10215-7"}, "sameAs": "https://doi.org/10.1007/s00239-024-10215-7", "url": "https://doi.org/10.1007/s00239-024-10215-7"}, {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Accurate and Fast Prediction of Intrinsically Disordered Protein by Multiple Protein Language Models and Ensemble Learning", "name": "Accurate and Fast Prediction of Intrinsically Disordered Protein by Multiple Protein Language Models and Ensemble Learning", "author": [{"@type": "Person", "name": "Shijie Xu"}, {"@type": "Person", "name": "Akira Onoda"}], "datePublished": "2024", "isPartOf": {"@type": "Periodical", "name": "Journal of Chemical Information and Modeling", "volumeNumber": "64"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1021/acs.jcim.3c01202"}, "sameAs": "https://doi.org/10.1021/acs.jcim.3c01202", "url": "https://doi.org/10.1021/acs.jcim.3c01202"}]</script>
       <!--PUBS:END-->
     </ol>
@@ -629,7 +685,7 @@
 
   <section id="Thanks">
     <h2>Thanks to</h2>
-    <p><a href="https://sites.google.com/eis.hokudai.ac.jp/exexphd-fellow/home">EXEX Fellowship</a> for supporting my research.
+    <p><a href="https://sites.google.com/eis.hokudai.ac.jp/exexphd-fellow/home">EXEX Fellowship</a> (2022.4-2025.3) for supporting my research.
     </p>
   </section>
   </main>
@@ -732,6 +788,27 @@
     window.addEventListener('resize', () => {
       if (currentTarget) positionTooltip(currentTarget);
     });
+  })();
+  </script>
+
+  <script>
+  // "In the news" tags jump to the paper's entry in the News list (which stops
+  // a little below the top edge, see scroll-margin-top) and flash it. The class
+  // is taken off and put back on every click, so a second click flashes again;
+  // a link that arrives with #news-N in the address flashes too.
+  (function () {
+    function flash(id) {
+      const li = id && document.getElementById(id);
+      if (!li || !li.closest('#news-list')) return;
+      li.classList.remove('flash');
+      void li.offsetWidth;
+      li.classList.add('flash');
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target instanceof Element && e.target.closest('a.news-tag');
+      if (a) flash(a.hash.slice(1));
+    });
+    flash(location.hash.slice(1));
   })();
   </script>
 
