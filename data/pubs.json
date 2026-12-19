@@ -187,13 +187,15 @@
     "languages": [
       "eng"
     ],
-    "is_referenced_by_count": 0,
+    "is_referenced_by_count": 1,
     "others": {
       "プレスリリース": "https://www.hokudai.ac.jp/news/2024/12/post-1700.html",
       "Press release": "https://www.global.hokudai.ac.jp/blog/streamlining-genetic-analysis-for-phylogenetic-studies/",
       "Video": "https://vimeo.com/1042840720?share=copy"
     },
-    "citations_by_year": {}
+    "citations_by_year": {
+      "2026": 1
+    }
   },
   {
     "paper_title": {
